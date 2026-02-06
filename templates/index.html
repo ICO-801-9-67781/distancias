@@ -1,0 +1,26 @@
+{% import 'macros.html' as macros %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Práctica: Distancia entre dos puntos / LinuxMint - GitHub</title>
+</head>
+<body>
+    <h1>Cálculo de Distancia entre 2 Puntos</h1>
+    <form action="/resolver" method="post">
+        <label>Punto 1 (x1, y1):</label>
+        <input type="number" step="any" name="x1" required>
+        <input type="number" step="any" name="y1" required>
+        <br><br>
+        <label>Punto 2 (x2, y2):</label>
+        <input type="number" step="any" name="x2" required>
+        <input type="number" step="any" name="y2" required>
+        <br><br>
+        <button type="submit">Calcular Distancia</button>
+    </form>
+
+    {% if d is defined %}
+        {{ macros.mostrar_procedimiento(x1, y1, x2, y2, d) }}
+    {% endif %}
+</body>
+</html>
